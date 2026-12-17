@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuri Hair Studio</title>
+<meta name="claude:search" content="A one-page website template for a hair studio. It has a layered parallax hero, a price menu, a recent work gallery and a WhatsApp booking button. The look is deep plum with rose and gold accents. Also known as a salon landing page or stylist booking site.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. THEME: change these to re-brand for a new client ===== */
+:root{
+  --ink:#1f1020;      /* dark base */
+  --blush:#f8eef1;    /* light base */
+  --rose:#d94f7a;     /* main accent */
+  --gold:#e3b866;     /* second accent */
+  --head:'Fraunces',Georgia,serif;
+  --body:'DM Sans',system-ui,sans-serif;
+  /* To use a real photo in the hero, uncomment and set your image: */
+  /* --hero-img:url("images/hero.jpg"); */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blush);color:var(--ink);line-height:1.6}
+a{color:inherit}
+
+/* ===== 2. NAV ===== */
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:.8rem 1.25rem;background:rgba(31,16,32,.85);backdrop-filter:blur(8px);color:#fff}
+.nav b{font-family:var(--head);font-size:1.15rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;background:var(--rose);color:#fff;
+  text-decoration:none;font-weight:700;border:0;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--ink)}
+
+/* ===== 3. HERO (parallax) ===== */
+.hero{position:relative;height:92svh;min-height:540px;overflow:hidden;isolation:isolate;background:var(--ink)}
+.layer{position:absolute;left:0;width:100%;will-change:transform}
+.sky{top:-60%;height:170%;
+  background:var(--hero-img,linear-gradient(transparent,transparent)) center/cover,
+  radial-gradient(circle at 70% 30%,#6b1f4d 0,transparent 55%),
+  radial-gradient(circle at 20% 80%,#3a1342 0,transparent 60%),var(--ink)}
+.orbs{top:-30%;height:150%}
+.orb{position:absolute;border-radius:50%;filter:blur(2px)}
+.o1{width:62vmin;height:62vmin;right:-12vmin;top:42%;background:radial-gradient(circle at 30% 30%,var(--rose),#7d2a55 70%);opacity:.85}
+.o2{width:30vmin;height:30vmin;left:8%;top:62%;background:radial-gradient(circle at 30% 30%,var(--gold),#a8742a 70%);opacity:.9}
+.ghost{top:0;height:100%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--head);font-weight:800;font-size:clamp(7rem,38vw,22rem);
+  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.18);pointer-events:none}
+.copy{top:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:0 1.5rem;color:#fff;max-width:760px}
+.copy h1{font-family:var(--head);font-weight:800;font-size:clamp(2.4rem,9vw,5rem);line-height:1.02;margin-bottom:1rem}
+.copy p{font-size:1.05rem;max-width:30ch;margin-bottom:1.5rem;opacity:.9}
+
+/* ===== 4. CONTENT (always paints above the hero) ===== */
+main{position:relative;z-index:2;background:var(--blush)}
+.section{padding:4.5rem 1.5rem;max-width:960px;margin:0 auto}
+.section h2{font-family:var(--head);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1;margin-bottom:.5rem}
+.sub{opacity:.7;margin-bottom:2rem}
+
+.menu{list-style:none}
+.menu li{display:flex;align-items:baseline;gap:.6rem;padding:.9rem 0;border-bottom:1px solid rgba(31,16,32,.12)}
+.menu .n{font-weight:700}
+.menu .d{font-size:.9rem;opacity:.65;display:block;font-weight:400}
+.menu .dots{flex:1;border-bottom:2px dotted rgba(31,16,32,.25);transform:translateY(-4px)}
+.menu .p{font-family:var(--head);font-weight:600;color:var(--rose);white-space:nowrap}
+
+.band{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:5rem 1.5rem;text-align:center}
+.band .layer{top:-120%;height:260%;
+  background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(227,184,102,.12) 38px 40px)}
+.band blockquote{position:relative;font-family:var(--head);font-size:clamp(1.4rem,5vw,2.3rem);max-width:22ch;margin:0 auto;line-height:1.25}
+.band cite{position:relative;display:block;margin-top:1rem;font-style:normal;opacity:.7}
+
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.tile{aspect-ratio:1;border-radius:14px;display:flex;align-items:flex-end;padding:.8rem;color:#fff;font-weight:700;
+  background:linear-gradient(160deg,var(--c1),var(--c2));background-size:cover;background-position:center}
+.tile:nth-child(1){grid-row:span 2;aspect-ratio:auto}
+.tile img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+
+.cta{background:var(--rose);color:#fff;text-align:center;padding:4.5rem 1.5rem}
+.cta h2{font-family:var(--head);font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:.6rem}
+.cta p{margin-bottom:1.5rem;opacity:.9}
+footer{background:var(--ink);color:#fff;text-align:center;padding:1.5rem;font-size:.9rem;opacity:.95}
+
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:30;width:56px;height:56px;border-radius:50%;
+  background:#25d366;display:grid;place-items:center;text-decoration:none;font-size:1.6rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.3)}
+
+@media(min-width:720px){
+  .gallery{grid-template-columns:repeat(4,1fr)}
+  .tile:nth-child(1){grid-column:span 2}
+}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b id="brand"></b>
+  <a class="btn" data-wa href="#">Book now</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="layer sky" data-speed="0.5"></div>
+  <div class="layer orbs" data-speed="0.35"><div class="orb o1"></div><div class="orb o2"></div></div>
+  <div class="layer ghost" data-speed="0.3" aria-hidden="true">Crown</div>
+  <div class="layer copy" data-speed="0.12">
+    <h1 id="headline"></h1>
+    <p id="tagline"></p>
+    <a class="btn gold" data-wa href="#">Book on WhatsApp</a>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="services">
+    <h2>Services &amp; prices</h2>
+    <p class="sub">Prices start from the amounts shown.</p>
+    <ul class="menu" id="menu"></ul>
+  </section>
+
+  <div class="band">
+    <div class="layer" data-speed="0.4"></div>
+    <blockquote>"I walked in tired and walked out feeling like a new person."</blockquote>
+    <cite>Happy client</cite>
+  </div>
+
+  <section class="section" id="work">
+    <h2>Recent work</h2>
+    <p class="sub">Replace these tiles with your client's real photos.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="cta" id="book">
+    <h2>Ready for your new look?</h2>
+    <p id="where"></p>
+    <a class="btn gold" data-wa href="#">Book on WhatsApp</a>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+<a class="wa" data-wa href="#" aria-label="Chat on WhatsApp">&#128172;</a>
+
+<script>
+/* ===== CLIENT DETAILS: edit only this block for each new client ===== */
+const SITE = {
+  name: "Zuri Hair Studio",
+  headline: "Hair that walks in before you do.",
+  tagline: "Silk press, braids and wig installs in Abuja.",
+  city: "Abuja, Nigeria",
+  whatsapp: "234XXXXXXXXXX",   // international format, no + and no first 0
+  services: [
+    ["Silk press", "From \u20A615,000", "Smooth, bouncy, heat-protected"],
+    ["Knotless braids", "From \u20A620,000", "Lightweight and scalp friendly"],
+    ["Wig install", "From \u20A610,000", "Cut, style and secure fit"],
+    ["Natural hair treatment", "From \u20A68,000", "Deep conditioning and trim"]
+  ],
+  gallery: [          // use "images/photo1.jpg" etc. when you have real photos
+    {label:"Silk press", img:""},{label:"Braids", img:""},
+    {label:"Wig install", img:""},{label:"Treatment", img:""}
+  ]
+};
+
+/* ===== Fill the page from SITE ===== */
+const $ = id => document.getElementById(id);
+document.title = SITE.name;
+$("brand").textContent = SITE.name;
+$("headline").textContent = SITE.headline;
+$("tagline").textContent = SITE.tagline;
+$("where").textContent = "Find us in " + SITE.city + ". Send a message to pick your slot.";
+$("foot").textContent = "\u00A9 " + new Date().getFullYear() + " " + SITE.name;
+const msg = encodeURIComponent("Hi, I'd like to book an appointment.");
+document.querySelectorAll("[data-wa]").forEach(a => a.href = "https://wa.me/" + SITE.whatsapp + "?text=" + msg);
+
+$("menu").innerHTML = SITE.services.map(s =>
+  `<li><span class="n">${s[0]}<span class="d">${s[2]}</span></span><span class="dots"></span><span class="p">${s[1]}</span></li>`).join("");
+
+const colors = [["#7d2a55","#d94f7a"],["#3a1342","#8a3b8f"],["#a8742a","#e3b866"],["#5a2140","#c2527a"]];
+$("gallery").innerHTML = SITE.gallery.map((g,i) => {
+  const c = colors[i % colors.length];
+  const bg = g.img ? `background-image:url('${g.img}')` : "";
+  return `<div class="tile" style="--c1:${c[0]};--c2:${c[1]};${bg}">${g.label}</div>`;
+}).join("");
+
+/* ===== PARALLAX: each layer is pushed down by a fraction of the scroll ===== */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const zones = [...document.querySelectorAll(".hero, .band")].map(z => ({
+  el: z, layers: [...z.querySelectorAll(".layer")]
+}));
+let ticking = false;
+function update(){
+  const vh = innerHeight;
+  zones.forEach(({el, layers}) => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;      // skip zones off screen
+    const progress = el.classList.contains("hero") ? -r.top : (vh - r.top) / 2;
+    layers.forEach(l => {
+      l.style.transform = `translate3d(0,${progress * parseFloat(l.dataset.speed)}px,0)`;
+    });
+  });
+  ticking = false;
+}
+if (!reduce){
+  addEventListener("scroll", () => { if (!ticking){ requestAnimationFrame(update); ticking = true; } }, {passive:true});
+  addEventListener("resize", update);
+  update();
+}
+</script>
+</body>
+</html>
